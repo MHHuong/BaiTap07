@@ -1,0 +1,17 @@
+/* src/main/resources/static/css/site.css */
+body { font-family: system-ui, Arial, sans-serif; margin: 0; }
+.container { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+.topbar { display:flex; align-items:center; gap:16px; padding: 12px 16px; background:#222; color:#fff; }
+.topbar .avatar { width:48px; height:48px; border-radius:50%; object-fit:cover; }
+.nav a { color:#fff; margin-right:12px; text-decoration:none; }
+.table { width:100%; border-collapse: collapse; margin-top:16px; }
+.table th, .table td { border:1px solid #ddd; padding:8px; }
+.table th { background:#fafafa; text-align:left; }
+.inline { display:inline; }
+.search-form { display:flex; gap:8px; margin-top:12px; }
+.pagination { margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+.pagination a, .pagination span { padding:4px 8px; border:1px solid #ddd; text-decoration:none; }
+.pagination .current { background:#222; color:#fff; }
+.footer { margin-top:32px; padding:16px; background:#f4f4f4; text-align:center; }
+.error { color:#b00020; font-size:0.9em; margin-top:4px; }
+.actions .btn, .btn { border:1px solid #ddd; padding:6px 10px; background:#f9f9f9; text-decoration:none; }

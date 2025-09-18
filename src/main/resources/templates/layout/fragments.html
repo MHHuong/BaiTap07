@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="header">
+    <div class="topbar">
+        <img th:src="@{/images/me.png}" alt="my-photo" class="avatar"/>
+        <nav class="nav">
+            <a th:href="@{/categories}">Categories</a>
+        </nav>
+    </div>
+</th:block>
+
+<th:block th:fragment="footer">
+    <div class="footer">
+        <p>Sinh viên thực hiện: <b>Mai Hồng Tín</b> - <b>23110342</b></p>
+    </div>
+</th:block>
+</body>
+</html>

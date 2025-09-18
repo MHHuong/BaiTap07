@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:fragment="title">Danh sách danh mục</title>
+</head>
+<body>
+<section layout:fragment="content" th:with="offset=${page.number * page.size}">
+    <h1>Danh mục</h1>
+
+    <form method="get" th:action="@{/categories}" class="search-form">
+        <input type="text" name="q" th:value="${q}" placeholder="Tìm theo tên...">
+        <select name="size">
+            <option th:value="5"  th:selected="${size == 5}">5</option>
+            <option th:value="10" th:selected="${size == 10}">10</option>
+            <option th:value="20" th:selected="${size == 20}">20</option>
+        </select>
+        <button type="submit">Tìm</button>
+        <a class="btn" th:href="@{/categories/new}">+ Thêm mới</a>
+    </form>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Tên</th>
+            <th>Mô tả</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cat, stat : ${page.content}"
+            th:with="rowNo=${offset + stat.index + 1}">
+            <td th:text="${rowNo}">1</td>
+            <td th:text="${cat.name}">Tên</td>
+            <td th:text="${cat.description}">Mô tả</td>
+            <td>
+                <a th:href="@{|/categories/${cat.id}/edit|}">Sửa</a>
+                <form th:action="@{|/categories/${cat.id}/delete|}" method="post" class="inline">
+                    <button type="submit" onclick="return confirm('Xóa danh mục này?')">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(page.content)}">
+            <td colspan="4">Không có dữ liệu</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- PHÂN TRANG -->
+    <div class="pagination" th:if="${page.totalPages > 1}">
+        <a th:if="${!page.first}"
+           th:href="@{/categories(page=${page.number - 1}, size=${page.size}, q=${q})}">&laquo; Trước</a>
+
+        <span th:each="p : ${#numbers.sequence(0, page.totalPages - 1)}">
+          <a th:if="${p != page.number}"
+             th:href="@{/categories(page=${p}, size=${page.size}, q=${q})}"
+             th:text="${p + 1}">1</a>
+          <span th:if="${p == page.number}" class="current" th:text="${p + 1}">1</span>
+        </span>
+
+        <a th:if="${!page.last}"
+           th:href="@{/categories(page=${page.number + 1}, size=${page.size}, q=${q})}">Sau &raquo;</a>
+    </div>
+</section>
+</body>
+</html>
